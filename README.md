@@ -52,6 +52,7 @@ Long-form guides on Claude, AI agents, and the discoverability standards that ma
 | **Designing a company/entity taxonomy that AI agents classify consistently — faceted roles, scope notes, stable IDs, governance split** | [E-Commerce Taxonomy for AI Agents](guides/ecommerce-taxonomy-for-ai-agents.md) |
 | **Ingesting any external source (Slack, email, file drive, API feed) into a content pipeline with a shared runtime and canonical envelopes** | [The Canonical Cloud Fetcher Pattern](guides/canonical-cloud-fetcher.md) |
 | **Curious about the intellectual history behind AI agent memory — where obligation tracking, commitment graphs, and speech act extraction come from** | [The Intellectual Lineage of the Commitment Graph](guides/commitment-graph-intellectual-lineage.md) — traces the obligation edge from Austin (1962) through Singh (1999) to Cupid (2015); explains why Winograd & Flores were right in 1986 but thirty-five years early |
+| **Getting Claude to write in your voice — and stop sounding like AI** | [Voice, Style and Delivery: How I Get Claude to Write Like Me](guides/voice-style-and-delivery.md) — three layers in separate files, a linter every draft must pass, a correction loop |
 | **Just need a definition** | [Glossary](glossary.md) |
 
 ### The full library by topic
@@ -91,6 +92,9 @@ Long-form guides on Claude, AI agents, and the discoverability standards that ma
 - [Designing an E-Commerce Taxonomy Your AI Agents Can Maintain](guides/ecommerce-taxonomy-for-ai-agents.md) — why inherited industry-code lists rot the moment AI agents start writing them, and the seven design decisions (Ecosystem Role axis, orthogonal facets, scope notes, stable IDs, provenance, graph layer, one-seam tagging) that prevent classification drift.
 - [The Canonical Cloud Fetcher Pattern](guides/canonical-cloud-fetcher.md) — the reusable architecture for ingesting any external source (Slack workspace, email mailbox, file drive, API feed) into a content pipeline. Covers the 7-part anatomy, shared runtime substrate, dedup key selection, rate-limit watermark hold, and the three production failure modes that cause most real incidents. A new source costs ~350–450 lines of source-specific code; everything else is shared.
 - [The Intellectual Lineage of the Commitment Graph](guides/commitment-graph-intellectual-lineage.md) — where the directed obligation edge comes from: Austin (1962) → Searle (1975) → Winograd & Flores (1986) → Singh (1999) → Cupid (2015), plus the REA accounting ontology and the Fellegi-Sunter dedup gate. Why The Coordinator failed and what LLM extraction finally unlocks. Seven primary sources ranked by what to read first.
+
+**Writing with Claude:**
+- [Voice, Style and Delivery: How I Get Claude to Write Like Me](guides/voice-style-and-delivery.md) — three layers in separate files (voice, style, delivery), a linter that checks every draft before you see it, and a correction loop that turns each edit into a rule. Based on Nuno Roberto's three-file approach.
 
 **Publishing for AI agents:**
 - [Marketing to Agents](guides/marketing-to-agents.md) — the authoritative playbook for making any website readable, citable, and operable across every class of AI agent: indexer bots, AI search surfaces, chat assistants, and agentic browsers. Every claim sourced; 22-item checklist impact-ordered by evidence weight.
