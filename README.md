@@ -94,7 +94,7 @@ Long-form guides on Claude, AI agents, and the discoverability standards that ma
 - [The Intellectual Lineage of the Commitment Graph](guides/commitment-graph-intellectual-lineage.md) — where the directed obligation edge comes from: Austin (1962) → Searle (1975) → Winograd & Flores (1986) → Singh (1999) → Cupid (2015), plus the REA accounting ontology and the Fellegi-Sunter dedup gate. Why The Coordinator failed and what LLM extraction finally unlocks. Seven primary sources ranked by what to read first.
 
 **Writing with Claude:**
-- [Voice, Style and Delivery: How I Get Claude to Write Like Me](guides/voice-style-and-delivery.md) — three layers in separate files (voice, style, delivery), a linter that checks every draft before you see it, and a correction loop that turns each edit into a rule. Based on Nuno Roberto's three-file approach.
+- [Voice, Style and Delivery: How I Get Claude to Write Like Me](guides/voice-style-and-delivery.md) — three layers in separate files (voice, style, delivery), a linter that checks every draft before you see it, and a correction loop that turns each edit into a rule. Builds on Nuno Roberto's three-file approach.
 
 **Publishing for AI agents:**
 - [Marketing to Agents](guides/marketing-to-agents.md) — the authoritative playbook for making any website readable, citable, and operable across every class of AI agent: indexer bots, AI search surfaces, chat assistants, and agentic browsers. Every claim sourced; 22-item checklist impact-ordered by evidence weight.
