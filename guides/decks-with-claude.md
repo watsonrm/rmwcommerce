@@ -4,7 +4,7 @@ description: "My end-to-end setup for building presentation decks with Claude: e
 date: 2026-12-08
 author: Rick Watson
 agent_friendly: true
-keywords: Claude slides, make a deck with Claude, Claude PowerPoint, Claude Google Slides, AI presentation slop, python-pptx template, slide storyline, deck quality checks, Claude Code presentations
+keywords: deck fact-check, red team a presentation, presentation rehearsal feedback, Claude slides, make a deck with Claude, Claude PowerPoint, Claude Google Slides, AI presentation slop, python-pptx template, slide storyline, deck quality checks, Claude Code presentations
 ---
 
 # How I Make Decks with Claude That Don't Read Like Slop
@@ -25,6 +25,7 @@ keywords: Claude slides, make a deck with Claude, Claude PowerPoint, Claude Goog
 - Numbers are drawn in code: charts in the brand palette, and diagrams rendered from HTML, usually in several versions so I can pick one.
 - Three gates check every deck: copy (voice and names), story (the whole deck read as one piece) and layout (the rendered pages). The story gate exists because a 52-slide deck passed the other two and was, in my words at the time, "truly awful… reads like slop."
 - Then someone reads every page as the audience will, because no script can tell you a deck is boring.
+- For a deck where a wrong number costs credibility, a fact-check and a separate red team read it before the rehearsal, with prompts you can copy.
 - [How I built it](#how-i-built-it) gives the timeline, in the order things broke. [Under the hood](#under-the-hood) covers the skill, the scripts, the cloning code, the layout gate's measurements and the HTML-to-editable converter.
 
 ### Where to spend your time
@@ -36,6 +37,7 @@ keywords: Claude slides, make a deck with Claude, Claude PowerPoint, Claude Goog
 | Have good content that still reads flat | Chart every trend. Three or more numbers on a slide means a visual |
 | Ship decks with text running off the page | Check the rendered output, and check it in the app the reader will open |
 | Get one good deck, then a bad one | Turn each thing you hated into a check that runs on every deck |
+| Present to a board or anyone who will check your numbers | Run a fact-check and a separate red team before you rehearse |
 
 ## What the difference looks like
 
@@ -45,7 +47,7 @@ Two versions of one slide, with invented data. The first is what "make me a slid
 
 ![After: a short title, the claim in one sentence, the trend as a chart, and one number pulled out.](images/client-decks/after.png)
 
-Both went through my checks. The story check fails the first slide four times: "This slide summarizes," the label title, and two words from my banned list in the title and the bullets. The layout check passes it, because nothing overlaps or runs off the page. A slide can be laid out perfectly and still say nothing. The second slide passes both.
+Both went through my checks. My story check flags the first slide five times: "This slide summarizes," the label title, and banned words in the title and the bullets. The kit's version flags three, because it runs without my voice linter. The layout check passes it, because nothing overlaps or runs off the page. A slide can be laid out perfectly and still say nothing. The second slide passes both.
 
 ## Pick your level
 
@@ -64,8 +66,8 @@ You can get most of the way without writing code.
 1. Make a Project for the deck and upload the material: call transcripts, the data, the documents the other side sent. Claude can only write from what it has read.
 2. Turn on file creation (Settings › Capabilities › "Create and edit files"). Claude can then [create and edit PowerPoint files](https://anthropic.com/news/create-files) and save them to Google Drive.
 3. Ask for the storyline before any slides, with the prompt below. Edit it until the titles read well out loud, then approve it.
-4. Upload your company template and tell Claude to build from it: keep its layouts, shapes and fonts, replace the text, and add slides only by copying its own layouts. If your decks live in PowerPoint, the [Claude for PowerPoint](https://claude.com/docs/office-agents/powerpoint) add-in from Anthropic reads the slide master directly and makes charts you can edit.
-5. Run the review prompt on the finished deck, fix what it finds, then read every slide yourself.
+4. Upload your company template and tell Claude to build from it: keep its layouts, shapes and fonts, replace the text, and add slides only by copying its own layouts. If your decks live in PowerPoint, the [Claude for PowerPoint](https://claude.com/docs/office-agents/powerpoint) add-in from Anthropic reads the slide master (the layouts and styles built into the file) and makes charts you can edit.
+5. Run the review prompt on the finished deck, fix what it finds, then read every slide yourself. There is no layout check at this level, so open the file in the app your audience will use and look at every page.
 
 The storyline prompt:
 
@@ -133,7 +135,7 @@ Tell the agent which tool does which job. Left to choose, it improvises, and the
 
 Most Google connectors expose only a few Slides operations. That is a reason to call the REST API with the same login, never a reason to skip the step.
 
-A starter kit with this skill, all three checks and the two example slides ships with this article in [`skills/deck-kit/`](../skills/deck-kit/). Add the checks in that order. The leftover-token scan costs ten lines and catches the worst failure, a placeholder left in a finished deck. The story check catches the deck that reads like a form. The layout check catches what only shows up once the text is drawn.
+A starter kit ships with this article in [`skills/deck-kit/`](../skills/deck-kit/): this skill, the prompts, the two example slides and three checks (the leftover-placeholder scan, the story check and the layout check). The copy gate needs a voice linter of your own, so it is not in the kit. Add the checks in that order. The leftover-token scan costs ten lines and catches the worst failure, a placeholder left in a finished deck. The story check catches the deck that reads like a form. The layout check catches what only shows up once the text is drawn.
 
 ## Why Claude decks look the way they do
 
@@ -163,7 +165,7 @@ This is what runs behind my decks, in eight steps.
 4. Build           clone the brand template, replace text
 5. Draw            charts and diagrams as code, several options
 6. Gates           copy · story · layout
-7. Look            render every page, read it end to end
+7. Look, review    render every page and read it; for high stakes, fact-check and red team
 8. Deliver         Google Slides for decks people edit; HTML → PDF for designed pieces
 ```
 
@@ -240,9 +242,44 @@ The story gate also runs on the storyline file from step 2, so the outline I rev
 
 The layout gate checks the rendered pages, because wrapping only exists once something has laid the text out, and it checks the version the reader will open. Google Slides wraps text differently from LibreOffice, so for a Slides deck the gate runs on Google's own PDF export. The upload script runs it automatically.
 
-### 7. Look: render it and read it
+### 7. Look and review
 
 Every slide is rendered to an image, and a vision-capable subagent checks each one against the plan, in parallel. Then a person reads the deck end to end, every title in order and then every slide, against the best decks we have made. The gates cannot judge whether a deck is any good. A reader can.
+
+For a board meeting, or any deck where a wrong number costs credibility, three more reviews follow. Each reviewer starts in a fresh chat or subagent with no memory of the build, so none of them grades work it already agreed with. Their reports are model output too, and they can miss problems or invent them, so I read every finding before acting on it.
+
+1. A fact-check. One reviewer checks every claim on every slide against the primary source and gives it a status: verified, wrong, misleading, unverifiable or stale. Give it the source files; a reviewer without them checks against its own memory. The report opens with the priority fixes, then a table of claim, status, correct value with its source, and the fix.
+2. A judgment-risk red team. A second reviewer is told not to recheck numbers. It reads the deck as each person in the room will: the general counsel, the CFO, the CEO, an independent director. Each finding gets a severity, the exact slide text, the reader it lands on, the risk and a rewrite. It also checks the deck against what the audience has already said in writing.
+3. A rehearsal. The run-through is recorded, the full transcript is read, and every piece of feedback is sorted into addressed or not yet addressed, with the deck change each one implies.
+
+The reviews propose changes, and I decide which ones go in.
+
+The three prompts, also in the kit's `prompts/` folder:
+
+```
+Fact-check this deck. Do not edit it. Use only the source files I attached; if a claim
+has no source among them, mark it unverifiable instead of checking it from memory.
+Give every claim on every slide a status:
+verified | wrong | misleading (true, but a skeptical reader could turn it around) |
+unverifiable (only a named person can confirm it) | stale (newer data exists).
+Open with the priority fixes, most serious first. Then a table:
+slide | claim | status | correct value and its source | suggested fix.
+```
+
+```
+Red-team this deck for judgment risk. Do not recheck the numbers; someone else does that.
+Read it as each person in the room: [general counsel, CFO, CEO, an independent director].
+Also check it against what they have already said in writing: [attach their memo or notes].
+For each finding give the severity (high: could embarrass someone in the room or create
+legal exposure; medium: a fair challenge; low: polish), the exact slide text, which reader
+it lands on, the risk, and a rewrite.
+```
+
+```
+Here is the transcript of our run-through. List every piece of feedback on the deck, with
+who gave it if the transcript shows that, and whether the current deck already addresses it.
+For each one it does not address, give the slide and the change it implies.
+```
 
 ### 8. Deliver: put the deck where people will work on it
 
@@ -296,18 +333,19 @@ Most rows on that list started as a sentence in a file and became a script, beca
 
 ### The parts
 
-| Part | Kind | Job |
-|---|---|---|
-| Deck skill | A skill file Claude loads when I ask for a deck | The workflow, the template map, every known trap, the build boilerplate and the QA list |
-| Voice, house style and deck style | Reference files | How the words sound, how the page is laid out, and slide geometry down to the inch |
-| Brand template | A nine-slide .pptx | The only source of shapes, logos and backgrounds |
-| `deck_story_check.py` | Script | Reads the storyline or the whole deck as one piece |
-| `deck_layout_check.py` | Script | Reads text and lines off the rendered PDF |
-| `voice_lint.py`, `draft_check.py` | Scripts | Voice rules; names and weekday-date pairs |
-| `drive_upload.py` | Script | Uploads with conversion to Slides, replaces a file in place, runs both deck gates |
-| `slides_edit.py` and a Slides writer agent | Script and subagent | Find-and-replace inside a live Google Slides deck; refuse to edit the master templates |
-| `to_slides.py` | Script | Turns an HTML deck into editable slides |
-| Two design systems | HTML and CSS token kits | Palette, type and slide templates for consulting and for Watson Weekly |
+| Part | Kind | Job | In the kit |
+|---|---|---|---|
+| Deck skill | A skill file Claude loads when I ask for a deck | The workflow, the template map, every known trap, the build boilerplate and the QA list | A generic version |
+| Voice, house style and deck style | Reference files | How the words sound, how the page is laid out, and slide geometry down to the inch | No |
+| Brand template | A nine-slide .pptx | The only source of shapes, logos and backgrounds | No; use your own |
+| `token_scan.py` | Script | Fails if a placeholder is left on a slide or in the notes | Yes |
+| `deck_story_check.py` | Script | Reads the storyline or the whole deck as one piece | Yes |
+| `deck_layout_check.py` | Script | Reads text and lines off the rendered PDF | Yes |
+| `voice_lint.py`, `draft_check.py` | Scripts | Voice rules; names and weekday-date pairs | No |
+| `drive_upload.py` | Script | Uploads with conversion to Slides, replaces a file in place, runs both deck gates | No |
+| `slides_edit.py` and a Slides writer agent | Script and subagent | Find-and-replace inside a live Google Slides deck; refuse to edit the master templates | No |
+| `to_slides.py` | Script | Turns an HTML deck into editable slides | No |
+| Two design systems | HTML and CSS token kits | Palette, type and slide templates for consulting and for Watson Weekly | No |
 
 The skill holds the judgment, such as which layout fits which content or when to stop and ask. The scripts hold anything that must come out the same every time.
 
@@ -371,9 +409,10 @@ None of these authors worked with a writer that produces a plausible deck in min
 4. Give Claude your real template to clone, and have it write down the traps as it finds them. On Claude Code, start from the [deck kit](../skills/deck-kit/).
 5. Chart every trend, and ask for three versions of any diagram.
 6. Check the render in the app your reader opens, click a word on each slide to confirm it is real text, and read every slide yourself.
-7. Each time a deck disappoints, add a check that quotes what you hated. Claude can write the script.
+7. For a deck that matters, run the fact-check and red-team prompts in fresh chats, with the sources attached, before you rehearse.
+8. Each time a deck disappoints, add a check that quotes what you hated. Claude can write the script.
 
-Anthropic publishes a general [pptx skill](https://github.com/anthropics/skills) for reading and editing PowerPoint files. It is a good base for steps 4 and 6. Steps 1, 2 and 7 are yours.
+Anthropic publishes a general [pptx skill](https://github.com/anthropics/skills) for reading and editing PowerPoint files. It is a good base for steps 4 and 6. Steps 1, 2, 7 and 8 are yours.
 
 ## Sources & Attribution
 

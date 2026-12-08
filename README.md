@@ -96,7 +96,7 @@ Long-form guides on Claude, AI agents, and the discoverability standards that ma
 
 **Writing with Claude:**
 - [Voice, Style and Delivery: How I Get Claude to Write Like Me](guides/voice-style-and-delivery.md) — three layers in separate files (voice, style, delivery), a linter that checks every draft before you see it, and a correction loop that turns each edit into a rule. Builds on Nuno Roberto's three-file approach.
-- [How I Make Decks with Claude That Don't Read Like Slop](guides/decks-with-claude.md) — the end-to-end setup for presentation decks: a storyline of claims approved before any slide exists, a brand template Claude clones instead of drawing, charts written as code, and three checks (copy, story, layout) that read the deck the way the audience will. Ships with a starter kit.
+- [How I Make Decks with Claude That Don't Read Like Slop](guides/decks-with-claude.md) — the end-to-end setup for presentation decks: a storyline of claims approved before any slide exists, a brand template Claude clones instead of drawing, charts written as code, three checks (copy, story, layout) that read the deck the way the audience will, and a fact-check, red-team and rehearsal review pass. Ships with a starter kit and prompts.
 
 **Publishing for AI agents:**
 - [Marketing to Agents](guides/marketing-to-agents.md) — the authoritative playbook for making any website readable, citable, and operable across every class of AI agent: indexer bots, AI search surfaces, chat assistants, and agentic browsers. Every claim sourced; 22-item checklist impact-ordered by evidence weight.
@@ -128,7 +128,7 @@ The on-demand companions to the guides above. Drop any folder into `~/.claude/sk
 - [where-to-run-claude-automation](skills/where-to-run-claude-automation/) — apply the three-surface decision framework (local launchd / claude.ai Routines / Cloud Run Jobs) to a described automation and recommend a surface with specific reasoning and a gotcha checklist
 - [ecommerce-taxonomy](skills/ecommerce-taxonomy/) — audit or design a faceted e-commerce entity taxonomy: diagnose classification drift, draft vocabulary values with scope notes, write deterministic conflict-resolution rules for multi-agent setups
 - [canonical-cloud-fetcher](skills/canonical-cloud-fetcher/) — scaffold or audit a cloud fetcher for any new source: dedup key recommendation, 7-part anatomy check, rate-limit watermark hold verification, and a filled-in scaffold checklist
-- [deck-kit](skills/deck-kit/) — storyline-first deck skill plus three checks (story, layout, leftover-token scan) and a before/after example; build decks from your own template and fail the ones that read like a form
+- [deck-kit](skills/deck-kit/) — storyline-first deck skill plus three checks (story, layout, leftover-token scan), review prompts (fact-check, red team, rehearsal) and a before/after example; build decks from your own template and fail the ones that read like a form
 
 ### For AI agents reading this repo
 

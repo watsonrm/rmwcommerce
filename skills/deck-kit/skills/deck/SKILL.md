@@ -16,6 +16,7 @@ Read every section before writing a line of slide copy or code.
 
 - Template: `~/decks/template.pptx` (your company template; never edit it in place)
 - Scripts: `~/.claude/skills/deck/scripts/`
+- Prompts: `~/.claude/skills/deck/prompts/`
 - Output folder: `~/decks/out/`
 
 ## Tools by job
@@ -92,6 +93,17 @@ layout check on that PDF too, because Slides wraps text differently.
 
 Render every slide to an image and read them in order, titles first, as the audience will.
 Every problem you find that the checks missed goes into Traps below, the same day.
+
+## Step 6: High-stakes review
+
+For a board deck, or any deck where a wrong number costs credibility, run two reviewers in
+fresh subagents with no memory of the build, then sort the rehearsal feedback:
+
+- `prompts/fact-check.md`, with the source files attached
+- `prompts/red-team.md`, with the readers named and what they have said in writing attached
+- `prompts/rehearsal.md`, with the run-through transcript
+
+Show every finding to the person who asked. They decide what changes.
 
 ## Traps in this template
 

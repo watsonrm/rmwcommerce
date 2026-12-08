@@ -9,6 +9,7 @@ It goes with the article [How I Make Decks with Claude That Don't Read Like Slop
 | File | What it does |
 |---|---|
 | `skills/deck/SKILL.md` | The workflow: material, storyline for approval, build from the template, check, look |
+| `prompts/` | Five prompts: storyline, review, fact-check, judgment-risk red team, rehearsal sort. They work in the Claude app too |
 | `scripts/token_scan.py` | Fails if any `{{PLACEHOLDER}}` is left on a slide or in the notes |
 | `scripts/deck_story_check.py` | Reads the storyline or the whole deck as one piece: self-narration, repeated sentences, hidden slides, padded and label titles, one layout carrying the deck, numbers with no visual, slides that are one picture with no real text |
 | `scripts/deck_layout_check.py` | Reads the rendered PDF: text off the slide, lines that overlap, rules or box edges through text |
@@ -21,7 +22,7 @@ pip install python-pptx pymupdf matplotlib
 brew install --cask libreoffice      # or your platform's LibreOffice; renders .pptx to PDF
 mkdir -p ~/.claude/skills/deck
 cp -r skills/deck/* ~/.claude/skills/deck/
-cp -r scripts ~/.claude/skills/deck/
+cp -r scripts prompts ~/.claude/skills/deck/
 ```
 
 Then open `~/.claude/skills/deck/SKILL.md` and set the path to your template.
