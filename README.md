@@ -96,7 +96,7 @@ Long-form guides on Claude, AI agents, and the discoverability standards that ma
 
 **Writing with Claude:**
 - [Voice, Style and Delivery: How I Get Claude to Write Like Me](guides/voice-style-and-delivery.md) — three layers in separate files (voice, style, delivery), a linter that checks every draft before you see it, and a correction loop that turns each edit into a rule. Builds on Nuno Roberto's three-file approach.
-- [How I Make Decks with Claude That Don't Read Like Slop](guides/decks-with-claude.md) — the end-to-end setup for presentation decks: a storyline of claims approved before any slide exists, a brand template Claude clones instead of drawing, charts written as code, three checks (copy, story, layout) that read the deck the way the audience will, and a fact-check, red-team and rehearsal review pass. Ships with a starter kit and prompts.
+- [How I Make Decks with Claude That Don't Read Like Slop](guides/decks-with-claude.md) — the end-to-end setup for presentation decks: a storyline of claims approved before any slide exists, a brand template Claude clones instead of drawing, charts written as code, three checks (copy, story, layout) that read the deck the way the audience will, and a verification pass (fact-check, red team, rehearsal). Ships with a starter kit and prompts.
 
 **Publishing for AI agents:**
 - [Marketing to Agents](guides/marketing-to-agents.md) — the authoritative playbook for making any website readable, citable, and operable across every class of AI agent: indexer bots, AI search surfaces, chat assistants, and agentic browsers. Every claim sourced; 22-item checklist impact-ordered by evidence weight.

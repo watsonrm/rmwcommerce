@@ -1,10 +1,10 @@
 ---
 title: "How I Make Decks with Claude That Don't Read Like Slop"
-description: "My end-to-end setup for building presentation decks with Claude: evidence first, a storyline of claims approved before any slide exists, a brand template Claude clones instead of drawing, charts written as code, three gates that read the deck the way the audience will, and delivery to Google Slides."
+description: "My end-to-end setup for building presentation decks with Claude: evidence first, a storyline of claims approved before any slide exists, a brand template Claude clones instead of drawing, charts written as code, three gates that read the deck the way the audience will, a verification pass (fact-check, red team, rehearsal), and delivery to Google Slides."
 date: 2026-12-08
 author: Rick Watson
 agent_friendly: true
-keywords: deck fact-check, red team a presentation, presentation rehearsal feedback, Claude slides, make a deck with Claude, Claude PowerPoint, Claude Google Slides, AI presentation slop, python-pptx template, slide storyline, deck quality checks, Claude Code presentations
+keywords: verify a presentation, deck verification, deck QA, deck fact-check, red team a presentation, presentation rehearsal feedback, Claude slides, make a deck with Claude, Claude PowerPoint, Claude Google Slides, AI presentation slop, python-pptx template, slide storyline, deck quality checks, Claude Code presentations
 ---
 
 # How I Make Decks with Claude That Don't Read Like Slop
@@ -25,7 +25,7 @@ keywords: deck fact-check, red team a presentation, presentation rehearsal feedb
 - Numbers are drawn in code: charts in the brand palette, and diagrams rendered from HTML, usually in several versions so I can pick one.
 - Three gates check every deck: copy (voice and names), story (the whole deck read as one piece) and layout (the rendered pages). The story gate exists because a 52-slide deck passed the other two and was, in my words at the time, "truly awful… reads like slop."
 - Then someone reads every page as the audience will, because no script can tell you a deck is boring.
-- For a deck where a wrong number costs credibility, a fact-check and a separate red team read it before the rehearsal, with prompts you can copy.
+- Verification has two tiers. Every deck gets automated checks and a read-through. A deck where a wrong number costs credibility also gets a fact-check and a separate red team before the rehearsal, with prompts you can copy.
 - [How I built it](#how-i-built-it) gives the timeline, in the order things broke. [Under the hood](#under-the-hood) covers the skill, the scripts, the cloning code, the layout gate's measurements and the HTML-to-editable converter.
 
 ### Where to spend your time
@@ -37,7 +37,7 @@ keywords: deck fact-check, red team a presentation, presentation rehearsal feedb
 | Have good content that still reads flat | Chart every trend. Three or more numbers on a slide means a visual |
 | Ship decks with text running off the page | Check the rendered output, and check it in the app the reader will open |
 | Get one good deck, then a bad one | Turn each thing you hated into a check that runs on every deck |
-| Present to a board or anyone who will check your numbers | Run a fact-check and a separate red team before you rehearse |
+| Present to a board or anyone who will check your numbers | Verify it: a fact-check and a separate red team before you rehearse |
 
 ## What the difference looks like
 
@@ -67,7 +67,7 @@ You can get most of the way without writing code.
 2. Turn on file creation (Settings › Capabilities › "Create and edit files"). Claude can then [create and edit PowerPoint files](https://anthropic.com/news/create-files) and save them to Google Drive.
 3. Ask for the storyline before any slides, with the prompt below. Edit it until the titles read well out loud, then approve it.
 4. Upload your company template and tell Claude to build from it: keep its layouts, shapes and fonts, replace the text, and add slides only by copying its own layouts. If your decks live in PowerPoint, the [Claude for PowerPoint](https://claude.com/docs/office-agents/powerpoint) add-in from Anthropic reads the slide master (the layouts and styles built into the file) and makes charts you can edit.
-5. Run the review prompt on the finished deck, fix what it finds, then read every slide yourself. There is no layout check at this level, so open the file in the app your audience will use and look at every page.
+5. Verify it: run the review prompt on the finished deck, fix what it finds, then read every slide yourself. There is no layout check at this level, so open the file in the app your audience will use and look at every page.
 
 The storyline prompt:
 
@@ -165,7 +165,7 @@ This is what runs behind my decks, in eight steps.
 4. Build           clone the brand template, replace text
 5. Draw            charts and diagrams as code, several options
 6. Gates           copy · story · layout
-7. Look, review    render every page and read it; for high stakes, fact-check and red team
+7. Verify          render and read every page; for high stakes, fact-check and red team
 8. Deliver         Google Slides for decks people edit; HTML → PDF for designed pieces
 ```
 
@@ -242,11 +242,11 @@ The story gate also runs on the storyline file from step 2, so the outline I rev
 
 The layout gate checks the rendered pages, because wrapping only exists once something has laid the text out, and it checks the version the reader will open. Google Slides wraps text differently from LibreOffice, so for a Slides deck the gate runs on Google's own PDF export. The upload script runs it automatically.
 
-### 7. Look and review
+### 7. Verify: read it, fact-check it, red-team it
 
 Every slide is rendered to an image, and a vision-capable subagent checks each one against the plan, in parallel. Then a person reads the deck end to end, every title in order and then every slide, against the best decks we have made. The gates cannot judge whether a deck is any good. A reader can.
 
-For a board meeting, or any deck where a wrong number costs credibility, three more reviews follow. Each reviewer starts in a fresh chat or subagent with no memory of the build, so none of them grades work it already agreed with. Their reports are model output too, and they can miss problems or invent them, so I read every finding before acting on it.
+For a board meeting, or any deck where a wrong number costs credibility, verification goes three steps further. Each reviewer starts in a fresh chat or subagent with no memory of the build, so none of them grades work it already agreed with. Their reports are model output too, and they can miss problems or invent them, so I read every finding before acting on it.
 
 1. A fact-check. One reviewer checks every claim on every slide against the primary source and gives it a status: verified, wrong, misleading, unverifiable or stale. Give it the source files; a reviewer without them checks against its own memory. The report opens with the priority fixes, then a table of claim, status, correct value with its source, and the fix.
 2. A judgment-risk red team. A second reviewer is told not to recheck numbers. It reads the deck as each person in the room will: the general counsel, the CFO, the CEO, an independent director. Each finding gets a severity, the exact slide text, the reader it lands on, the risk and a rewrite. It also checks the deck against what the audience has already said in writing.
