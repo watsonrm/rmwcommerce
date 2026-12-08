@@ -2,7 +2,7 @@
 
 A starting point for building presentation decks with Claude Code: a skill that writes the
 storyline first and builds from your own template, plus three checks every deck must pass.
-It goes with the article "How I Make Client Decks with Claude That Don't Read Like Slop."
+It goes with the article [How I Make Decks with Claude That Don't Read Like Slop](../../guides/decks-with-claude.md).
 
 ## What is in it
 

@@ -53,7 +53,7 @@ Long-form guides on Claude, AI agents, and the discoverability standards that ma
 | **Ingesting any external source (Slack, email, file drive, API feed) into a content pipeline with a shared runtime and canonical envelopes** | [The Canonical Cloud Fetcher Pattern](guides/canonical-cloud-fetcher.md) |
 | **Curious about the intellectual history behind AI agent memory — where obligation tracking, commitment graphs, and speech act extraction come from** | [The Intellectual Lineage of the Commitment Graph](guides/commitment-graph-intellectual-lineage.md) — traces the obligation edge from Austin (1962) through Singh (1999) to Cupid (2015); explains why Winograd & Flores were right in 1986 but thirty-five years early |
 | **Getting Claude to write in your voice — and stop sounding like AI** | [Voice, Style and Delivery: How I Get Claude to Write Like Me](guides/voice-style-and-delivery.md) — three layers in separate files, a linter every draft must pass, a correction loop |
-| **Making client decks with Claude that don't read like AI slop** | [How I Make Client Decks with Claude That Don't Read Like Slop](guides/client-decks-with-claude.md) — storyline of claims first, clone your template, three gates (copy, story, layout), plus a starter kit |
+| **Making decks with Claude that don't read like AI slop** | [How I Make Decks with Claude That Don't Read Like Slop](guides/decks-with-claude.md) — storyline of claims first, clone your template, three gates (copy, story, layout), plus a starter kit |
 | **Just need a definition** | [Glossary](glossary.md) |
 
 ### The full library by topic
@@ -96,7 +96,7 @@ Long-form guides on Claude, AI agents, and the discoverability standards that ma
 
 **Writing with Claude:**
 - [Voice, Style and Delivery: How I Get Claude to Write Like Me](guides/voice-style-and-delivery.md) — three layers in separate files (voice, style, delivery), a linter that checks every draft before you see it, and a correction loop that turns each edit into a rule. Builds on Nuno Roberto's three-file approach.
-- [How I Make Client Decks with Claude That Don't Read Like Slop](guides/client-decks-with-claude.md) — the end-to-end setup for presentation decks: a storyline of claims approved before any slide exists, a brand template Claude clones instead of drawing, charts written as code, and three checks (copy, story, layout) that read the deck the way the audience will. Ships with a starter kit.
+- [How I Make Decks with Claude That Don't Read Like Slop](guides/decks-with-claude.md) — the end-to-end setup for presentation decks: a storyline of claims approved before any slide exists, a brand template Claude clones instead of drawing, charts written as code, and three checks (copy, story, layout) that read the deck the way the audience will. Ships with a starter kit.
 
 **Publishing for AI agents:**
 - [Marketing to Agents](guides/marketing-to-agents.md) — the authoritative playbook for making any website readable, citable, and operable across every class of AI agent: indexer bots, AI search surfaces, chat assistants, and agentic browsers. Every claim sourced; 22-item checklist impact-ordered by evidence weight.
