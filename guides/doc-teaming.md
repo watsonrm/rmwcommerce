@@ -68,7 +68,7 @@ Who this is for: anyone who creates product documentation, launch materials, or 
 
 ## TL;DR — what's in it for you
 
-Today a product launch ships as one blob. Shipped features, roadmap promises, and marketing spin all carry the same weight. A human skims it and guesses. An agent ingests the whole thing as fact. **Doc-teaming** is the opposite. Every claim is graded by source tier and corroborated across independent sources. Marketing is quarantined as a claim, never counted as proof. Contested lines carry red-team notes. The doc of the future isn't prose an agent has to trust. It's evidence an agent can check. The [Shopify Editions Spring '26 MCP](https://editions.rmwcommerce.com) is the worked example.
+Today a product launch ships as one blob. Shipped features, roadmap promises, and marketing spin all carry the same weight. A human skims it and guesses. An agent ingests the whole thing as fact. **Doc-teaming** is the opposite. Every claim is graded by source tier and corroborated across independent sources. Marketing is quarantined as a claim, never counted as proof. Contested lines carry red-team notes. The doc of the future isn't prose an agent has to trust. It's evidence an agent can check. The [Shopify Editions Spring '26 MCP](https://github.com/watsonrm/shopify-editions-spring26-mcp) is the worked example.
 
 ### Where to spend your time, in priority order
 
@@ -134,7 +134,7 @@ The shift is small to describe and large in consequence. Stop writing prose an a
 
 ## See it in production
 
-The [Shopify Editions Spring '26 MCP](https://editions.rmwcommerce.com) turns all 237 changes in the Edition into a doc-teamed record any AI agent can query in one call. Every claim is graded by source tier: 104 confirmed against primary docs (help center, dev docs, changelog, engineering), the remaining 133 tracked to Shopify's own marketing and flagged as exactly that. Source: [github.com/watsonrm/shopify-editions-spring26-mcp](https://github.com/watsonrm/shopify-editions-spring26-mcp). Full write-up: [Shopify Editions Spring '26, as an MCP](shopify-editions-spring26-mcp.md).
+The [Shopify Editions Spring '26 MCP](https://github.com/watsonrm/shopify-editions-spring26-mcp) turns all 237 changes in the Edition into a doc-teamed record any AI agent can query in one call. Every claim is graded by source tier: 104 confirmed against primary docs (help center, dev docs, changelog, engineering), the remaining 133 tracked to Shopify's own marketing and flagged as exactly that. Source: [github.com/watsonrm/shopify-editions-spring26-mcp](https://github.com/watsonrm/shopify-editions-spring26-mcp). Full write-up: [Shopify Editions Spring '26, as an MCP](shopify-editions-spring26-mcp.md).
 
 ---
 

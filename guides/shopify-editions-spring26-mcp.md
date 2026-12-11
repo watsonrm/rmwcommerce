@@ -40,22 +40,11 @@ The medium fits the subject. The Spring '26 Edition is the one where Shopify for
 
 ## How to connect it
 
-**Hosted (no install — anything that speaks MCP over HTTP):**
-
-```
-https://editions.rmwcommerce.com
-direct: https://shopify-editions-spring26-mcp-1649969634.us-central1.run.app
-```
-
-The branded URL is the canonical one. The direct Cloud Run URL is the live fallback if the CNAME isn't resolving for you.
+> **Hosted endpoint retired (December 2026).** `editions.rmwcommerce.com` and the Cloud Run URL are offline. Run it locally instead — it's the same server and dataset.
 
 **Claude Code:**
 
 ```bash
-# hosted (recommended — no Node required)
-claude mcp add --transport http shopify-editions https://editions.rmwcommerce.com
-
-# local stdio (requires Node/npx)
 claude mcp add shopify-editions -- npx -y shopify-editions-spring26-mcp
 ```
 
@@ -74,20 +63,20 @@ Add to your MCP config:
 }
 ```
 
-**ChatGPT (developer mode / connectors):** Settings → Connectors → add MCP server → paste `https://editions.rmwcommerce.com`. (ChatGPT doesn't run local stdio; hosted only.)
+**ChatGPT (developer mode / connectors):** Settings → Connectors → add MCP server → needs a public HTTPS URL. With the hosted endpoint retired, deploy your own copy and paste its URL.
 
-**Raw HTTP (no MCP client):**
+**Raw HTTP (no MCP client)** — from a clone, run `node http.js` first:
 
 ```bash
 # health check
-curl -s https://editions.rmwcommerce.com
+curl -s http://localhost:8787
 
 # list tools
-curl -s https://editions.rmwcommerce.com \
+curl -s http://localhost:8787 \
   -X POST -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 
 # call a tool
-curl -s https://editions.rmwcommerce.com \
+curl -s http://localhost:8787 \
   -X POST -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"unreleased"}}'
 ```
 
